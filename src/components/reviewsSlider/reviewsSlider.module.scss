@@ -1,0 +1,72 @@
+@use "../../styles" as *;
+
+.reviewsSlider {
+	display: grid;
+	gap: 24px;
+	min-width: 0;
+
+	@include desktop {
+		grid-template-columns: 310px minmax(0, 1fr);
+	}
+}
+
+.reviewsSlider__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 18px;
+
+	@include desktop {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+	}
+}
+
+.reviewsSlider__controls {
+	display: flex;
+	gap: 10px;
+}
+
+.reviewsSlider__button {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 1px solid rgba($ivory, 0.5);
+	border-radius: 50%;
+	font-size: 1.125rem;
+
+	&:hover:not(:disabled) {
+		border-color: $gold;
+		color: $gold-light;
+	}
+
+	&:disabled {
+		opacity: 0.6;
+	}
+}
+
+.reviewsSlider__button_previous {
+	transform: scaleX(-1);
+}
+
+.reviewsSlider__track {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 100%;
+	gap: 16px;
+	overflow-x: auto;
+	border-radius: $radius-card;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+
+	@include motion {
+		scroll-behavior: smooth;
+	}
+}
+
+.reviewsSlider__slide {
+	scroll-snap-align: start;
+}

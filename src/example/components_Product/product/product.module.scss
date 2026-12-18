@@ -1,0 +1,39 @@
+.card {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 20px;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 18px;
+	box-shadow: var(--shadow);
+}
+
+.badge {
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #f0d48a, #c99a3f);
+}
+
+.info {
+	flex: 1;
+}
+
+.name {
+	font-weight: 600;
+	font-size: 16px;
+}
+
+.details {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.sum {
+	font:
+		600 18px Georgia,
+		serif;
+	color: var(--gold);
+}

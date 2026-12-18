@@ -1,0 +1,46 @@
+@use "../../styles" as *;
+
+.mobileMenu {
+	@include desktop {
+		display: none;
+	}
+}
+
+.mobileMenu__toggle,
+.mobileMenu__close {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border: 1px solid $line;
+	border-radius: 50%;
+	background: rgba($graphite, 0.6);
+	font-size: 1.5rem;
+}
+
+.mobileMenu__close {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+}
+
+.mobileMenu__panel {
+	width: 100%;
+	max-width: none;
+	height: 100dvh;
+	max-height: none;
+	border: 0;
+	background: rgba($graphite-deep, 0.97);
+	color: $ivory;
+
+	&:popover-open {
+		display: grid;
+		place-items: center;
+	}
+}
+
+.mobileMenu__content {
+	display: grid;
+	justify-items: center;
+	gap: 36px;
+}

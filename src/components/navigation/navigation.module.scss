@@ -1,0 +1,32 @@
+@use "../../styles" as *;
+
+.navigation__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px clamp(20px, 3vw, 44px);
+}
+
+.navigation__list_vertical {
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	font-size: 1.5rem;
+}
+
+.navigation__link {
+	display: block;
+	padding-block: 10px;
+	background: linear-gradient($gold, $gold) left calc(100% - 6px) / 0 1px no-repeat;
+
+	@include motion {
+		transition:
+			color 0.3s ease,
+			background-size 0.3s ease;
+	}
+
+	&:hover {
+		background-size: 100% 1px;
+		color: $gold-light;
+	}
+}

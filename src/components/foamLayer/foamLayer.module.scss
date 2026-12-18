@@ -1,0 +1,58 @@
+@use "../../styles" as *;
+
+// Слои плывут с разной скоростью и «дышат» по высоте, поэтому силуэт постоянно меняется.
+// Анимируется только transform.
+.foamLayer {
+	position: absolute;
+	inset: 0;
+	transform-origin: bottom;
+
+	@include motion {
+		animation: swell 11s ease-in-out infinite alternate;
+
+		&:nth-child(2) {
+			animation-duration: 8s;
+			animation-delay: -3s;
+		}
+
+		&:nth-child(3) {
+			animation-duration: 14s;
+			animation-delay: -6s;
+		}
+	}
+}
+
+.foamLayer__drift {
+	display: block;
+	width: max(200%, 1900px);
+	height: 100%;
+
+	@include motion {
+		animation: drift 40s linear infinite;
+	}
+}
+
+.foamLayer__drift_reverse {
+	animation-direction: reverse;
+}
+
+.foamLayer__rim {
+	stroke-width: 1.5px;
+	vector-effect: non-scaling-stroke;
+}
+
+@keyframes drift {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes swell {
+	from {
+		transform: scaleY(0.88);
+	}
+
+	to {
+		transform: scaleY(1.08);
+	}
+}

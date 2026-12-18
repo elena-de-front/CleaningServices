@@ -1,0 +1,23 @@
+@use "../../styles" as *;
+
+.sectionHeading__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-bottom: 10px;
+	color: $gold-light;
+	font-size: 0.875rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+
+	&::after {
+		content: "";
+		width: 70px;
+		height: 1px;
+		background: linear-gradient(90deg, $gold, transparent);
+	}
+}
+
+.sectionHeading__title {
+	@include title;
+}

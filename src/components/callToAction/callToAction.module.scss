@@ -1,0 +1,35 @@
+@use "../../styles" as *;
+
+.callToAction {
+	position: relative;
+	margin-top: 24px;
+	overflow: hidden;
+}
+
+.callToAction__inner {
+	@include container(1010px);
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 28px;
+	padding-block: 150px 130px;
+	text-align: center;
+
+	@include desktop {
+		flex-direction: row;
+		justify-content: space-between;
+		padding-block: 136px 92px;
+		text-align: left;
+	}
+}
+
+.callToAction__title {
+	@include title;
+}
+
+.callToAction__text {
+	margin-top: 8px;
+	font-size: 1.125rem;
+}

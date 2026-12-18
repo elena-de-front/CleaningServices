@@ -1,0 +1,72 @@
+@use "../../styles" as *;
+
+.bubbles {
+	position: fixed;
+	inset: 0;
+	z-index: $layer-bubbles;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.bubbles__item {
+	position: absolute;
+	top: 0;
+	left: var(--left);
+	width: var(--size);
+	height: var(--size);
+	// Статичное положение при prefers-reduced-motion
+	transform: translateY(calc(100vh - 100vh * var(--progress)));
+
+	@include motion {
+		animation: rise var(--duration) linear calc(var(--duration) * var(--progress) * -1) infinite;
+	}
+
+	&:nth-child(even) {
+		display: none;
+
+		@include tablet {
+			display: block;
+		}
+	}
+}
+
+.bubbles__sphere {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 30% 26%, rgba(#fff, 0.9) 0 5%, rgba(#fff, 0) 17%),
+		radial-gradient(circle at 70% 76%, rgba(#fff, 0.5) 0 3%, rgba(#fff, 0) 15%),
+		radial-gradient(
+			circle,
+			rgba(#fff, 0) 54%,
+			rgba(#a9c8f5, 0.22) 62%,
+			rgba(#f4d9c4, 0.4) 66%,
+			rgba(#fff, 0.85) 70%
+		);
+
+	@include motion {
+		animation: sway 7s ease-in-out calc(var(--duration) * -0.3) infinite alternate;
+	}
+}
+
+@keyframes rise {
+	from {
+		transform: translateY(105vh);
+	}
+
+	to {
+		transform: translateY(-15vh);
+	}
+}
+
+@keyframes sway {
+	from {
+		transform: translateX(-60%) scale(0.97, 1.02);
+	}
+
+	to {
+		transform: translateX(60%) scale(1.02, 0.97);
+	}
+}

@@ -1,0 +1,48 @@
+@use "../../styles" as *;
+
+.photo {
+	position: absolute;
+	inset: 0;
+
+	img {
+		object-fit: cover;
+	}
+}
+
+// Отдалённое фото: кадр меньше блока, края растворяются в фоне
+.photo_far {
+	position: absolute;
+	inset: 10% 0 auto;
+	height: 80%;
+	mask-image: linear-gradient(transparent, #000 16% 82%, transparent);
+
+	img {
+		object-fit: cover;
+		object-position: 72% center;
+	}
+
+	@include desktop {
+		top: max(4vw, 56px);
+		width: 100%;
+		height: auto;
+		// На узких ноутбуках кадр не короче, чем нужно, чтобы дойти до пены
+		min-height: 640px;
+		aspect-ratio: 1672 / 796;
+
+		img {
+			object-position: 50% center;
+		}
+	}
+}
+
+.photo__placeholder {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding: 16px;
+	background: linear-gradient(120deg, #1d222b, #2f3947 55%, #57504c);
+	color: $silver;
+	font-size: 0.75rem;
+	text-align: center;
+}

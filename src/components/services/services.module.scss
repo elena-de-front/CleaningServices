@@ -1,0 +1,43 @@
+@use "../../styles" as *;
+
+.services {
+	@include container;
+	position: relative;
+	z-index: 1;
+	// Заголовок лежит на теле волны из Hero, как на макете
+	margin-top: -48px;
+
+	@include tablet {
+		margin-top: -76px;
+	}
+
+	@include desktop {
+		margin-top: clamp(-150px, -8vw, -90px);
+	}
+}
+
+.services__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 28px;
+}
+
+.services__list {
+	display: grid;
+	gap: 20px;
+
+	@include tablet {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@include desktop {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+.services__item {
+	@include reveal;
+}

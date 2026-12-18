@@ -1,0 +1,74 @@
+@use "../../styles" as *;
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	border-radius: $radius-pill;
+	font-weight: 500;
+	line-height: 1.2;
+	white-space: nowrap;
+
+	@include motion {
+		transition:
+			transform 0.3s ease,
+			filter 0.3s ease;
+	}
+
+	&:hover:not(:disabled) {
+		transform: translateY(-2px);
+		filter: brightness(1.06);
+	}
+
+	&:hover:not(:disabled) .button__icon {
+		transform: translateX(4px);
+	}
+
+	&:active:not(:disabled) {
+		transform: translateY(0);
+	}
+}
+
+.button__icon {
+	font-size: 1.25em;
+
+	@include motion {
+		transition: transform 0.3s ease;
+	}
+}
+
+.button_primary {
+	background: linear-gradient(180deg, $gold-light, $gold 55%, $gold-deep);
+	box-shadow:
+		inset 0 1px 0 rgba(#fff, 0.55),
+		0 10px 28px rgba($gold-deep, 0.22);
+	color: $graphite-deep;
+}
+
+.button_outline {
+	border: 1px solid $gold;
+}
+
+.button_small {
+	min-height: 44px;
+	padding: 10px 20px;
+	font-size: 0.875rem;
+}
+
+.button_medium {
+	min-height: 54px;
+	padding: 14px 28px;
+}
+
+.button_large {
+	min-height: 64px;
+	padding: 18px 36px;
+	font-size: 1.125rem;
+
+	@include desktop {
+		min-height: 76px;
+		padding: 20px 56px;
+		font-size: 1.25rem;
+	}
+}

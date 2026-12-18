@@ -1,0 +1,32 @@
+@use "../../styles" as *;
+
+.reviews {
+	@include container($container-wide);
+	display: grid;
+	gap: 24px;
+	padding-top: 72px;
+
+	@include desktop {
+		grid-template-columns: minmax(0, 1fr) 26%;
+		gap: 30px;
+		width: min(92%, $container-wide);
+		padding-top: 48px;
+	}
+}
+
+.reviews__photo {
+	@include reveal;
+	position: relative;
+	min-height: 220px;
+	overflow: hidden;
+	border: 1px solid $line;
+	border-radius: $radius-card;
+
+	@include tablet {
+		min-height: 300px;
+	}
+
+	@include desktop {
+		min-height: 0;
+	}
+}

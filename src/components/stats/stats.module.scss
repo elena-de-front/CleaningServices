@@ -1,0 +1,74 @@
+@use "../../styles" as *;
+
+.stats {
+	@include container($container-wide);
+	@include glass;
+	@include reveal;
+	position: relative;
+	overflow: hidden;
+	margin-top: 40px;
+	border-radius: $radius-card;
+
+	@include desktop {
+		width: min(92%, $container-wide);
+		margin-top: 0;
+	}
+}
+
+.stats__photo {
+	position: absolute;
+	inset: 0;
+
+	// Фильтры: приглушённый холодный тон, чтобы цифры читались
+	img {
+		object-position: 50% 42%;
+		filter: saturate(0.55) brightness(0.6) contrast(1.05);
+	}
+
+	// Затемнение к краям и под текстом
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba($graphite, 0.75), rgba($graphite, 0.25) 50%, rgba($graphite, 0.75)),
+			linear-gradient(rgba($graphite, 0.35), rgba($graphite, 0.55));
+	}
+}
+
+.stats__list {
+	position: relative;
+	display: grid;
+	padding-inline: 20px;
+
+	@include tablet {
+		grid-template-columns: repeat(3, 1fr);
+		padding: 22px 0;
+	}
+}
+
+.stats__item {
+	display: grid;
+	justify-items: center;
+	padding: 20px 12px;
+	text-align: center;
+
+	@include tablet {
+		padding-block: 4px;
+	}
+
+	& + & {
+		border-top: 1px solid $line;
+
+		@include tablet {
+			border-top: 0;
+			border-left: 1px solid rgba($ivory, 0.4);
+		}
+	}
+}
+
+.stats__value {
+	font-size: clamp(2.5rem, 2rem + 1.6vw, 3.125rem);
+	font-weight: 400;
+	line-height: 1.15;
+}

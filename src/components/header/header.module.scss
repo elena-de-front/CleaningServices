@@ -1,0 +1,29 @@
+@use "../../styles" as *;
+
+.header {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: $layer-header;
+}
+
+.header__inner {
+	@include container;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding-top: 22px;
+
+	@include desktop {
+		padding-top: 30px;
+	}
+}
+
+.header__desktop {
+	display: none;
+
+	@include desktop {
+		display: block;
+	}
+}

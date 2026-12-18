@@ -1,0 +1,96 @@
+@use "../../styles" as *;
+
+.serviceCard {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	height: 100%;
+	min-height: 300px;
+	padding: 24px;
+	overflow: hidden;
+	border-radius: $radius-card;
+	background: $glass;
+	isolation: isolate;
+
+	@include motion {
+		transition: transform 0.4s ease;
+	}
+
+	// Световая кромка поверх фото
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border: 1px solid rgba($ivory, 0.22);
+		border-radius: inherit;
+		pointer-events: none;
+
+		@include motion {
+			transition: border-color 0.4s ease;
+		}
+	}
+
+	&:hover {
+		transform: translateY(-6px);
+
+		&::after {
+			border-color: rgba($gold-light, 0.6);
+		}
+	}
+}
+
+.serviceCard__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+
+	@include motion {
+		transition: transform 0.8s ease;
+	}
+
+	// Затемнение под текстом
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(transparent 22%, rgba($graphite, 0.62) 52%, rgba($graphite, 0.9));
+	}
+}
+
+.serviceCard:hover .serviceCard__photo {
+	transform: scale(1.05);
+}
+
+.serviceCard__icon {
+	display: grid;
+	place-items: center;
+	width: 50px;
+	height: 50px;
+	margin: auto 0 8px -6px;
+	border: 1px solid $line;
+	border-radius: 50%;
+	background: rgba($graphite, 0.55);
+	font-size: 1.75rem;
+}
+
+.serviceCard__title {
+	font-size: 1.3125rem;
+	font-weight: 500;
+	line-height: 1.2;
+
+	// Две строки в узких колонках держат тексты соседних карточек на одной линии
+	@include desktop {
+		min-height: 2.4em;
+	}
+}
+
+.serviceCard__text {
+	margin-top: 8px;
+	font-size: 0.9375rem;
+	line-height: 1.35;
+
+	@include desktop {
+		min-height: 2.7em;
+	}
+}
