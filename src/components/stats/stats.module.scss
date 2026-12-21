@@ -22,17 +22,18 @@
 	// Фильтры: приглушённый холодный тон, чтобы цифры читались
 	img {
 		object-position: 50% 42%;
-		filter: saturate(0.55) brightness(0.6) contrast(1.05);
+		filter: saturate(0.7) brightness(0.85) contrast(1.05);
 	}
 
-	// Затемнение к краям и под текстом
+	// Как на макете: город виден в центре, а первая и последняя колонки прозрачные
+	mask-image: linear-gradient(90deg, transparent 8%, #000 38%, #000 62%, transparent 92%);
+
+	// Лёгкое затемнение сверху и снизу
 	&::after {
 		content: "";
 		position: absolute;
 		inset: 0;
-		background:
-			linear-gradient(90deg, rgba($graphite, 0.75), rgba($graphite, 0.25) 50%, rgba($graphite, 0.75)),
-			linear-gradient(rgba($graphite, 0.35), rgba($graphite, 0.55));
+		background: linear-gradient(rgba($graphite, 0.1), rgba($graphite, 0.3));
 	}
 }
 

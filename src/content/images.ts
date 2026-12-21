@@ -47,12 +47,12 @@ export const images = {
 	},
 	/** Фон блока с цифрами: вечерний город за панорамными окнами */
 	statsCity: { file: "fone.png", alt: "", width: 2048, height: 768 },
-	reviewAnna: { file: "review-anna.jpg", alt: "", width: 400, height: 400 },
+	reviewAnna: { file: "women.png", alt: "", width: 1272, height: 1237 },
 	reviewInterior: {
-		file: "review-interior.jpg",
+		file: "city.png",
 		alt: "Вітальня з панорамними вікнами після прибирання",
-		width: 1200,
-		height: 700,
+		width: 1672,
+		height: 941,
 	},
 } satisfies Record<string, IImageItem>;
 
