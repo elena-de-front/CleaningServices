@@ -4,7 +4,7 @@ import Icon from "../icon";
 
 interface IProps {
 	children: ReactNode;
-	variant?: "primary" | "outline";
+	variant?: "primary" | "outline" | "dark";
 	size?: "small" | "medium" | "large";
 	// Со ссылкой получается <a>, без неё <button>
 	href?: string | null;
@@ -27,6 +27,8 @@ export default function Button({
 
 	if (variant === "outline") {
 		variantClass = style.button_outline;
+	} else if (variant === "dark") {
+		variantClass = style.button_dark;
 	}
 
 	if (size === "small") {

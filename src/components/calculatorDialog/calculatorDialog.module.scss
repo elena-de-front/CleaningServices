@@ -1,0 +1,261 @@
+@use "../../styles" as *;
+
+.calculatorDialog {
+	width: min(100% - 24px, 1080px);
+	max-width: none;
+	max-height: calc(100dvh - 24px);
+	margin: auto;
+	overflow-x: hidden;
+	overflow-y: auto;
+	border: 0;
+	border-radius: 24px;
+	background: $ivory;
+	color: $graphite;
+	color-scheme: light;
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+
+	&::backdrop {
+		background: rgba($graphite-deep, 0.8);
+	}
+
+	&[open] {
+		@include motion {
+			animation: appear 0.35s ease;
+		}
+	}
+
+	// Золотой контур из общих стилей не виден на светлой панели
+	:focus-visible {
+		outline-color: $graphite;
+	}
+}
+
+.calculatorDialog__body {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+
+	@include tablet {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+	}
+}
+
+// Вынесена из сетки, иначе форма занимает первую колонку
+.calculatorDialog__closeForm {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 1;
+}
+
+.calculatorDialog__close {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: $ivory;
+	font-size: 1.5rem;
+}
+
+// Узкая полоса с фото на телефоне, левая колонка с планшета
+.calculatorDialog__aside {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	gap: 12px;
+	min-height: 180px;
+	padding: 20px;
+	overflow: hidden;
+	color: $ivory;
+	isolation: isolate;
+
+	@include tablet {
+		justify-content: flex-start;
+		gap: 24px;
+		padding: 48px 32px;
+	}
+}
+
+.calculatorDialog__photo {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: $glass;
+
+	// Затемнение под текстом
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(100deg, rgba($graphite, 0.85), rgba($graphite, 0.2));
+	}
+}
+
+.calculatorDialog__badge {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 16px;
+	border: 1px solid $gold;
+	border-radius: 12px;
+	background: rgba($graphite, 0.6);
+	color: $gold-light;
+}
+
+.calculatorDialog__slogan {
+	max-width: 14em;
+	font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.calculatorDialog__highlights {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+
+	@include tablet {
+		flex-direction: column;
+		gap: 14px;
+	}
+}
+
+.calculatorDialog__highlight {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.calculatorDialog__check {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border: 1px solid $gold;
+	border-radius: 50%;
+	color: $gold-light;
+}
+
+.calculatorDialog__panel {
+	padding: 20px 16px 24px;
+
+	@include tablet {
+		padding: 40px 36px 32px;
+	}
+
+	&:focus {
+		outline: none;
+	}
+}
+
+.calculatorDialog__title {
+	margin-bottom: 8px;
+	padding-right: 48px;
+	font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.375rem);
+	font-weight: 500;
+	line-height: 1.15;
+}
+
+.calculatorDialog__content {
+	display: grid;
+	gap: 14px;
+}
+
+.calculatorDialog__label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 500;
+}
+
+.calculatorDialog__error {
+	color: #9c2a12;
+	font-size: 0.875rem;
+}
+
+.calculatorDialog__options {
+	min-width: 0;
+	border: 0;
+}
+
+.calculatorDialog__option {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+}
+
+.calculatorDialog__checkbox {
+	flex: 0 0 22px;
+	height: 22px;
+	accent-color: $graphite;
+}
+
+.calculatorDialog__extra {
+	margin-left: auto;
+	white-space: nowrap;
+}
+
+.calculatorDialog__total {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 20px;
+	border-radius: 16px;
+	background: rgba($gold, 0.22);
+}
+
+.calculatorDialog__price {
+	font-size: 2.5rem;
+	font-weight: 500;
+	line-height: 1.1;
+}
+
+.calculatorDialog__hint {
+	display: flex;
+	gap: 8px;
+	max-width: 17em;
+	font-size: 0.875rem;
+}
+
+.calculatorDialog__call {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 54px;
+	padding: 12px 16px;
+	border-radius: $radius-pill;
+	background: linear-gradient(180deg, $gold-light, $gold 55%, $gold-deep);
+	color: $graphite-deep;
+	font-weight: 500;
+	text-align: center;
+}
+
+.calculatorDialog__divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 0.875rem;
+
+	&::before,
+	&::after {
+		content: "";
+		flex: 1;
+		height: 1px;
+		background: rgba($graphite, 0.16);
+	}
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+		transform: translateY(20px) scale(0.98);
+	}
+}

@@ -1,0 +1,60 @@
+@use "../../styles" as *;
+
+.orderForm {
+	display: grid;
+	gap: 16px;
+}
+
+.orderForm__note {
+	padding: 12px 16px;
+	border-radius: 14px;
+	background: rgba($gold, 0.22);
+	font-size: 0.875rem;
+}
+
+.orderForm__field {
+	display: grid;
+	gap: 6px;
+}
+
+.orderForm__input {
+	width: 100%;
+	min-height: 52px;
+	padding: 12px 16px;
+	border: 1px solid rgba($graphite, 0.5);
+	border-radius: 14px;
+	background: #fff;
+
+	&[aria-invalid="true"] {
+		border-color: #9c2a12;
+	}
+}
+
+.orderForm__consent {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	font-size: 0.9375rem;
+}
+
+.orderForm__checkbox {
+	flex: 0 0 22px;
+	height: 22px;
+	accent-color: $graphite;
+}
+
+.orderForm__error {
+	color: #9c2a12;
+	font-size: 0.875rem;
+}
+
+.orderForm__back {
+	min-height: 44px;
+	text-decoration: underline;
+}
+
+.orderForm__status {
+	font-size: 0.9375rem;
+	text-align: center;
+}

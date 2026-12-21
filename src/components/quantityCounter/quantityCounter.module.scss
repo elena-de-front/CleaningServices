@@ -1,0 +1,50 @@
+@use "../../styles" as *;
+
+.quantityCounter {
+	display: flex;
+	width: min(100%, 320px);
+	overflow: hidden;
+	border: 1px solid rgba($graphite, 0.14);
+	border-radius: 14px;
+	background: #fff;
+}
+
+.quantityCounter__button {
+	display: grid;
+	place-items: center;
+	flex: 0 0 64px;
+	height: 56px;
+	background: rgba($gold, 0.22);
+	font-size: 1.375rem;
+
+	&:disabled {
+		opacity: 0.4;
+	}
+
+	&:focus-visible {
+		outline-offset: -4px;
+	}
+}
+
+.quantityCounter__input {
+	flex: 1;
+	min-width: 0;
+	border: 0;
+	background: none;
+	font-size: 1.75rem;
+	font-weight: 500;
+	text-align: center;
+	appearance: textfield;
+
+	&::-webkit-inner-spin-button {
+		appearance: none;
+	}
+
+	&[aria-invalid="true"] {
+		color: #9c2a12;
+	}
+
+	&:focus-visible {
+		outline-offset: -4px;
+	}
+}

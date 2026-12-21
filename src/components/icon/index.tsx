@@ -7,6 +7,18 @@ const icons = {
 	play: <path d='M8 5.5v13l10.5-6.5z' fill='currentColor' />,
 	menu: <path d='M4 7h16M4 12h16M4 17h16' />,
 	close: <path d='m6 6 12 12M18 6 6 18' />,
+	phone: (
+		<path d='M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.5 5.5l1.5-2 4.5 1.5v3c0 1.4-1 2.5-2.5 2.5C10.5 20 4 13.5 4 6c0-1.5 1.1-2.5 2.5-2.5z' />
+	),
+	check: <path d='m5 12.5 4.5 4.5L19 7.5' />,
+	plus: <path d='M12 5v14M5 12h14' />,
+	minus: <path d='M5 12h14' />,
+	info: (
+		<>
+			<circle cx='12' cy='12' r='9' />
+			<path d='M12 11v5.5M12 7.5v.5' />
+		</>
+	),
 	shield: (
 		<>
 			<path d='M12 3c2.4 1.8 4.9 2.6 8 2.7V11c0 5-3.2 8.4-8 10-4.8-1.6-8-5-8-10V5.7C7.1 5.6 9.6 4.8 12 3z' />
